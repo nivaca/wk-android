@@ -1,8 +1,7 @@
 # Cambios
 
 Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código está en
-[GitHub](https://github.com/nivaca/wk-android) y en
-[Codeberg](https://codeberg.org/nivaca/wk-android).
+[GitHub](https://github.com/nivaca/wk-android).
 
 ## Sin publicar
 
@@ -22,6 +21,8 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
   `--zenodo-draft` todavía lo deja. `tools/zenodo.py publish` publica un
   borrador que ya está allí (por omisión, el que espera con el título del
   proyecto).
+- El código y las versiones están solo en GitHub; el repositorio de Codeberg
+  ya no se mantiene al día (el repositorio de F-Droid sigue donde está).
 
 ## 1.4 — 2026-11-23
 

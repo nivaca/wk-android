@@ -19,9 +19,8 @@ Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y la escribí en 2026.
 
 ## Instalación
 
-El APK firmado de cada versión está en las versiones publicadas, en
-[GitHub](https://github.com/nivaca/wk-android/releases) y en
-[Codeberg](https://codeberg.org/nivaca/wk-android/releases).
+El APK firmado de cada versión está en las
+[versiones publicadas en GitHub](https://github.com/nivaca/wk-android/releases).
 
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.wk%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fwk-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22Wiktionary%20Reader%22%7D)
 
@@ -123,12 +122,12 @@ esas dos secciones la versión y la fecha de hoy, y pone la versión en `docs/`.
 compilación falla, deshace la confirmación y la etiqueta. Escribe `dist/SHA256SUMS` y su
 firma `SHA256SUMS.asc`, y comprueba todas las firmas, y la de la etiqueta, como lo haría un
 usuario, solo con la clave pública; si una falla, no publica nada. Luego sube `main` y la
-etiqueta a `origin` (GitHub y Codeberg) y crea la versión en cada forja, con el APK,
+etiqueta a `origin` (GitHub) y crea allí la versión, con el APK,
 `SHA256SUMS`, sus `.asc` y la clave pública, y con las notas tomadas del registro de cambios. Pregunta antes de cambiar
-nada, y `--dry-run` solo dice qué haría. Necesita `gh`, `tea`, `gpg` con la clave del
+nada, y `--dry-run` solo dice qué haría. Necesita `gh`, `gpg` con la clave del
 proyecto, `main` sin cambios por confirmar y `keystore.properties`. Si se detiene después de
 etiquetar, correrlo de nuevo publica lo que falte; a una versión a la que le falte un archivo
-en alguna de las dos forjas se lo añade, si los que tiene en GitHub son los de `dist/`.
+en GitHub se lo añade, si los que tiene allí son los de `dist/`.
 
 ## F-Droid
 

@@ -1,8 +1,7 @@
 # Changelog
 
 All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
-[GitHub](https://github.com/nivaca/wk-android) and
-[Codeberg](https://codeberg.org/nivaca/wk-android).
+[GitHub](https://github.com/nivaca/wk-android).
 
 ## Unreleased
 
@@ -21,6 +20,8 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
   (`tools/zenodo.py upload --publish`), instead of leaving a draft;
   `--zenodo-draft` still leaves one. `tools/zenodo.py publish` publishes a
   draft already there (by default the one waiting with the project's title).
+- The source and the releases are on GitHub only; the Codeberg repository
+  is no longer kept up to date (the F-Droid repository stays where it is).
 
 ## 1.4 — 2026-11-23
 

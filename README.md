@@ -19,9 +19,8 @@ I am Nicolás Vaughan (<nicolasvaughan@proton.me>), and I wrote it in 2026.
 
 ## Installing
 
-The signed APK of each version is in the releases, on
-[GitHub](https://github.com/nivaca/wk-android/releases) and
-[Codeberg](https://codeberg.org/nivaca/wk-android/releases).
+The signed APK of each version is in the
+[releases on GitHub](https://github.com/nivaca/wk-android/releases).
 
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.wk%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fwk-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22Wiktionary%20Reader%22%7D)
 
@@ -119,12 +118,12 @@ commits (`vX.Y`), signs the tag, and builds the signed APK from the tag, as F-Dr
 the build fails, it undoes the commit and the tag. It writes `dist/SHA256SUMS` and its signature
 `SHA256SUMS.asc`, and checks every signature, and the tag's, as a user would, with only the
 public key; if one fails, nothing is published. Then it pushes `main` and the tag to
-`origin` (GitHub and Codeberg) and makes the release on each forge with the APK,
+`origin` (GitHub) and makes the release there with the APK,
 `SHA256SUMS`, their `.asc` and the public key, with notes taken from the changelog. It asks before changing anything,
-and `--dry-run` only says what it would do. It needs `gh`, `tea`, `gpg` with the key of the
+and `--dry-run` only says what it would do. It needs `gh`, `gpg` with the key of the
 project, a clean `main` and `keystore.properties`. If it stops after tagging, running it
-again publishes what is missing; a release that lacks a file on either forge gets it, if the
-files it has on GitHub are those in `dist/`.
+again publishes what is missing; a release that lacks a file on GitHub gets it, if the
+files it has there are those in `dist/`.
 
 
 ## F-Droid
