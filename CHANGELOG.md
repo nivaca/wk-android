@@ -5,6 +5,20 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 
 ## Unreleased
 
+- The app is also in my own F-Droid repository,
+  `https://nivaca.codeberg.page/fdroid/repo`: `tools/release.py` puts each
+  new APK there and publishes it, with the notes for the stores, which
+  `tools/store_notes.py` now writes from this changelog. The README has an
+  Installing section: the releases, Obtainium and that repository.
+- The source and the releases are on GitHub only; the Codeberg repository
+  is no longer kept up to date (the F-Droid repository stays where it is).
+- The icon of the store changed in one transparent pixel, which is not
+  seen, so that F-Droid clients fetch it again.
+- `tools/release.py` adds to a release already made the files it lacks, if
+  those it has are the ones in `dist/`.
+- Each release's source is deposited on Zenodo: `tools/zenodo.py` collects
+  the tree of the tag, signed, with `SHA256SUMS` and the public key, and
+  uploads it.
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
   project leader), the languages, the copyright, the repository on GitHub,
@@ -20,8 +34,6 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
   (`tools/zenodo.py upload --publish`), instead of leaving a draft;
   `--zenodo-draft` still leaves one. `tools/zenodo.py publish` publishes a
   draft already there (by default the one waiting with the project's title).
-- The source and the releases are on GitHub only; the Codeberg repository
-  is no longer kept up to date (the F-Droid repository stays where it is).
 
 ## 1.4 — 2026-11-23
 

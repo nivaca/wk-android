@@ -5,6 +5,20 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
 
 ## Sin publicar
 
+- La app está también en mi propio repositorio de F-Droid,
+  `https://nivaca.codeberg.page/fdroid/repo`: `tools/release.py` pone allí
+  cada APK nuevo y lo publica, con las notas para las tiendas, que
+  `tools/store_notes.py` saca ahora de este registro. El README tiene una
+  sección de instalación: las versiones, Obtainium y ese repositorio.
+- El código y las versiones están solo en GitHub; el repositorio de Codeberg
+  ya no se mantiene al día (el repositorio de F-Droid sigue donde está).
+- El ícono de la tienda cambió en un píxel transparente, que no se ve, para
+  que los clientes de F-Droid lo vuelvan a bajar.
+- `tools/release.py` añade a una versión ya publicada los archivos que le
+  faltan, si los que tiene son los de `dist/`.
+- El código de cada versión se deposita en Zenodo: `tools/zenodo.py` reúne
+  el árbol de la etiqueta, firmado, con `SHA256SUMS` y la clave pública, y
+  lo sube.
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en
@@ -21,8 +35,6 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
   `--zenodo-draft` todavía lo deja. `tools/zenodo.py publish` publica un
   borrador que ya está allí (por omisión, el que espera con el título del
   proyecto).
-- El código y las versiones están solo en GitHub; el repositorio de Codeberg
-  ya no se mantiene al día (el repositorio de F-Droid sigue donde está).
 
 ## 1.4 — 2026-11-23
 

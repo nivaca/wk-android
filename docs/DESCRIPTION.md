@@ -9,7 +9,7 @@ language, and it shows the whole entry, adapted to the screen of a phone.
 Nicolas Vaughan made it in November 2026, as the Android companion of
 py-wk, the program that does the same in the terminal and on the desktop;
 it was called *wk* in its first version, and the current one is 1.4.
-Here I explain how it was made, in ten stages.
+Here I explain how it was made, in eleven stages.
 
 Wiktionary Reader is free software, under the GNU General Public License,
 version 3 or later.  It uses only the Android framework and the Kotlin standard library
@@ -293,10 +293,41 @@ the repository's `tools/update.py --publish`, so that F-Droid users get
 the new version too; if that fails, it only warns, since the release is
 already made.
 
+11. Zenodo, and GitHub only
+---------------------------
+
+Each release now also goes to Zenodo, as in py-slowdown, with a DOI of
+its own under one DOI for the whole app.
+`tools/zenodo.py collect` gathers the deposit from the tag before
+anything leaves the machine: the tree of the tag, signed, with
+`SHA256SUMS` and the public key, each signature checked with only that
+key. At the end of the release, `tools/zenodo.py upload --publish` sends
+and publishes it; with `--zenodo-draft` it stays a draft, which
+`tools/zenodo.py publish` publishes later. The description of the deposit
+is the whole README of the tag, in HTML, without the line that points to
+the README in other languages and without the screenshots, which Zenodo
+does not show. The contributor, the languages, the copyright, the
+repository, the programming language and the state of development go
+through Zenodo's records API, since its deposit API does not take them.
+The token comes from `$ZENODO_TOKEN` or from the desktop keyring, and the
+release script asks for it before it starts, not at the end.
+
+Then I stopped using Codeberg. The source and the releases are on GitHub
+alone, and the copy on Codeberg is no longer kept up to date; the release
+script lost its Codeberg steps, with `tea`, and the READMEs and the
+documents name GitHub only. My F-Droid repository did not
+move: it is still at `https://nivaca.codeberg.page/fdroid/repo`, and each
+release still puts its APK there. Its clients had kept the icon of the
+store missing from before the repository was fixed, so the icon changed
+in one transparent corner pixel, which nobody sees: its name in the
+index changes, and they fetch it again.
+
 Testing
 -------
 
-There are no automated tests yet.  The app was checked by hand.  The
+The app has no automated tests; it was checked by hand.  The tools of
+the release have 20 tests in Python, in `tests/test_zenodo.py`, for
+`tools/zenodo.py`.  The
 stylesheet and the script were first tried on the page of *rosa* in a
 browser at the width of a phone (Chrome without a window), with Latin and
 Spanish as preferred languages, to see that they reorder and hide the
@@ -337,7 +368,9 @@ The project has 36 files of its own (code, resources and build scripts,
 without the Gradle wrapper and the documentation), with about 1900
 lines: 1100 of Kotlin in five files, 190 of JavaScript and 140 of CSS;
 the rest is XML and Gradle.  The release APK weighs 107 KB, the debug
-one 2.7 MB.  Besides those, `tools/release.py` has 507 lines of Python.
+one 2.7 MB.  Besides those, the tools have about 1,480 lines of Python
+(`tools/release.py`, `tools/store_notes.py` and `tools/zenodo.py`), and
+their tests 470.
 
 I tried `tools/release.py` in a clone of the repository, apart from the
 real one: without an "Unreleased" section (it stops), with one and
