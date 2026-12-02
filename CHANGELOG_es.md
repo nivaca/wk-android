@@ -3,7 +3,7 @@
 Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código está en
 [GitHub](https://github.com/nivaca/wk-android).
 
-## Sin publicar
+## 1.5 — 2026-12-01
 
 - La app está también en mi propio repositorio de F-Droid,
   `https://nivaca.codeberg.page/fdroid/repo`: `tools/release.py` pone allí

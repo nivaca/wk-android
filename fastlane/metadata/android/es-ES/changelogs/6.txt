@@ -1,0 +1,2 @@
+• La app está también en mi propio repositorio de F-Droid, https://nivaca.codeberg.page/fdroid/repo: tools/release.py pone allí cada APK nuevo y lo publica, con las notas para las tiendas, que tools/store_notes.py saca ahora de este registro. El README tiene una sección de instalación: las versiones, Obtainium y ese repositorio.
+• El código y las versiones están solo en GitHub; el repositorio de Codeberg ya no se mantiene al día (el repositorio de F-Droid sigue donde está).
