@@ -81,6 +81,11 @@ DESCRIPTION = ('Release a new version of Wiktionary Reader on GitHub, '
                'from the "Unreleased" sections of the changelogs.')
 
 
+#  Quien firma la etiqueta lleva el correo de la clave, para que
+#  GitHub la muestre como verificada (no cambia el de los commits)
+TAGGER = ('-c', 'user.email=nicolasvaughan@proton.me')
+
+
 def zenodo_token() -> bool:
     """Whether tools/zenodo.py finds a Zenodo token, in $ZENODO_TOKEN or
     in the desktop keyring (secret-tool)."""
@@ -330,7 +335,7 @@ Free software, under the GNU General Public License, version 3 or later.
         run('git', 'add', GRADLE, *PENDING, 'docs/DESCRIPTION.md',
             'docs/DESCRIPCIÓN_es.md', *notes)
         run('git', 'commit', '--quiet', '--message', f'v{name}')
-        run('git', 'tag', '--sign', '--local-user', self.key, '--message',
+        run('git', *TAGGER, 'tag', '--sign', '--local-user', self.key, '--message',
             f'Wiktionary Reader {name}', f'v{name}', capture=False)
 
     def sums(self, apk: str):
