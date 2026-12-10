@@ -17,6 +17,15 @@ and Wikipedia are trademarks of the Wikimedia Foundation.
 
 I am Nicolás Vaughan (<nicolasvaughan@proton.me>), and I wrote it in 2026.
 
+## Screenshots
+
+<p>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="The entry rosa, with its pictures"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="The contents of an entry"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="The conjugation of amo"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="The same in the dark theme"></a>
+</p>
+
 ## Installing
 
 The signed APK of each version is in the
