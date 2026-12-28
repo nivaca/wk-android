@@ -1,4 +1,4 @@
-# Wiktionary Reader 1.5: descripción
+# Wiktionary Reader 1.6: descripción
 
 *[Read in English](DESCRIPTION.md)*
 

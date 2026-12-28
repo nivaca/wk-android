@@ -1,0 +1,3 @@
+• Un botón de inicio en la barra de abajo, entre Adelante e Índice: vuelve a la primera página, con la casilla de búsqueda vacía y las palabras recientes. Atrás regresa a la palabra que estaba abierta.
+• La barra de progreso ya no se queda encendida cuando se abre otra palabra, ya guardada, antes de que termine una descarga.
+• Los textos de la app en español llevan comillas “ ”.

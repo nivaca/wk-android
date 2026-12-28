@@ -3,7 +3,7 @@
 Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código está en
 [GitHub](https://github.com/nivaca/wk-android).
 
-## Sin publicar
+## 1.6 — 2026-12-27
 
 - **Un botón de inicio** en la barra de abajo, entre Adelante e Índice:
   vuelve a la primera página, con la casilla de búsqueda vacía y las

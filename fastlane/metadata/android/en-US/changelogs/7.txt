@@ -1,0 +1,3 @@
+• A Home button in the bar at the bottom, between Forward and Contents: it returns to the first page, with the search box empty and the recent words. Back returns to the word that was open.
+• The progress bar no longer stays on when another word, already saved, is opened before a download ends.
+• The Spanish texts of the app use “ ” as quotation marks.

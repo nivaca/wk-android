@@ -3,7 +3,7 @@
 All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 [GitHub](https://github.com/nivaca/wk-android).
 
-## Unreleased
+## 1.6 — 2026-12-27
 
 - **A Home button** in the bar at the bottom, between Forward and Contents:
   it returns to the first page, with the search box empty and the recent
