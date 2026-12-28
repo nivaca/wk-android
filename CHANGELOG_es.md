@@ -5,6 +5,10 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
 
 ## Sin publicar
 
+- El repositorio de F-Droid está ahora en
+  `https://nicolasvaughan.org/fdroid/repo`, en GitHub Pages; la dirección
+  anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay
+  que volver a añadirlo en F-Droid.
 - Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que
   lleva siempre a la versión más nueva.
 - `tools/zenodo.py` reúne el depósito en `build/zenodo/` y no en `dist/`,

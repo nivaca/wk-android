@@ -45,9 +45,9 @@ analítica); sin ella, la app se añade a mano en Obtainium con la dirección
 
 También está en mi propio repositorio de F-Droid, con los mismos APK firmados, así que cada
 uno actualiza al otro: en F-Droid (o Droid-ify, Neo Store) se añade el repositorio
-`https://nivaca.codeberg.page/fdroid/repo`, cuya clave tiene la huella
+`https://nicolasvaughan.org/fdroid/repo`, cuya clave tiene la huella
 `E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46`;
-la página <https://nivaca.codeberg.page/fdroid/> lo añade de un toque.
+la página <https://nicolasvaughan.org/fdroid/> lo añade de un toque.
 
 ## Qué hace
 
@@ -161,7 +161,7 @@ Las notas de cada versión las escribe el script de publicación, a partir de lo
 de cambios (`tools/store_notes.py`). La app está también en mi propio repositorio de F-Droid
 (véase “Instalación”), con los mismos APK firmados de las versiones publicadas; el script de
 publicación pone allí cada versión nueva. Su código es
-[nivaca/fdroid](https://codeberg.org/nivaca/fdroid), en Codeberg.
+[nivaca/fdroid](https://github.com/nivaca/fdroid), en GitHub.
 
 ## Cómo funciona
 
