@@ -10,6 +10,7 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
   palabras recientes. Atrás regresa a la palabra que estaba abierta.
 - La barra de progreso ya no se queda encendida cuando se abre otra
   palabra, ya guardada, antes de que termine una descarga.
+- Los textos de la app en español llevan comillas “ ”.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`wiktionary-reader-VERSIÓN-source.zip`, hecho con `git archive`), con su
   firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
@@ -83,7 +84,7 @@ Cambios en la interfaz, a partir de la ventana de py-wk:
 - Citas y Tablas en el menú, que se encienden y se apagan al instante,
   sin volver a cargar la página.
 - Al seleccionar texto en una entrada, el menú de la selección ofrece
-  «Buscar».
+  “Buscar”.
 - Palabras recientes, en el menú y en la primera página.
 - Ajustes… en un solo diálogo: lenguas, citas, tablas, si las
   traducciones empiezan cerradas, sugerencias mientras se escribe,

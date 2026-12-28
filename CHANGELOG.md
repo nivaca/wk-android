@@ -10,6 +10,7 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
   words. Back returns to the word that was open.
 - The progress bar no longer stays on when another word, already saved, is
   opened before a download ends.
+- The Spanish texts of the app use “ ” as quotation marks.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`wiktionary-reader-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a
