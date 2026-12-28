@@ -5,6 +5,9 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
 
 ## Sin publicar
 
+- La clave pública, `GPG-KEY-wiktionary-reader.asc`, y las
+  etiquetas de las versiones llevan solo nicolasvaughan@proton.me. La clave
+  es la misma, y las firmas anteriores siguen siendo válidas.
 - Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que
   lleva siempre a la versión más nueva.
 - `tools/zenodo.py` reúne el depósito en `build/zenodo/` y no en `dist/`,
@@ -26,11 +29,10 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
   `tools/zenodo.py` sigue aceptando un depósito con `.tar.gz`, como los
   borradores de antes.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nivaca@fastmail.com, la dirección principal de la clave de firma, como la
-  de quien etiqueta, para que GitHub la muestre como verificada.
-- La clave pública, `GPG-KEY-wiktionary-reader.asc`, lleva ahora sus dos
-  direcciones, nivaca@fastmail.com y nicolasvaughan@proton.me. La clave es
-  la misma, y las firmas anteriores siguen siendo válidas.
+  la dirección de la clave de firma como la de quien etiqueta, para que
+  GitHub la muestre como verificada.
+- La clave pública, `GPG-KEY-wiktionary-reader.asc`, se exportó de nuevo.
+  La clave es la misma, y las firmas anteriores siguen siendo válidas.
 
 ## 1.5 — 2026-12-01
 

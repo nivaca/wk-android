@@ -5,6 +5,9 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 
 ## Unreleased
 
+- The public key, `GPG-KEY-wiktionary-reader.asc`, and the
+  tags of the releases carry only nicolasvaughan@proton.me. The key is the
+  same one, and the earlier signatures are still valid.
 - The READMEs give the DOI of the app on Zenodo, 10.5281/zenodo.24737757,
   which always leads to the newest version.
 - `tools/zenodo.py` gathers the deposit in `build/zenodo/`, not in `dist/`,
@@ -26,11 +29,10 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
   `.tar.gz`. `tools/zenodo.py` still takes a deposit with a `.tar.gz`, as
   older drafts have.
 - The release script (`tools/release.py`) makes the tag with
-  nivaca@fastmail.com, the primary address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified.
-- The public key, `GPG-KEY-wiktionary-reader.asc`, now has its two
-  addresses, nivaca@fastmail.com and nicolasvaughan@proton.me. The key is
-  the same one, and the earlier signatures are still valid.
+  the address of the signing key as the tagger's, so that GitHub shows
+  the tag as verified.
+- The public key, `GPG-KEY-wiktionary-reader.asc`, was exported again.
+  The key is the same one, and the earlier signatures are still valid.
 
 ## 1.5 — 2026-12-01
 
