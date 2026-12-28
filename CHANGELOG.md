@@ -5,9 +5,6 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 
 ## Unreleased
 
-- The public key, `GPG-KEY-wiktionary-reader.asc`, and the
-  tags of the releases carry only nicolasvaughan@proton.me. The key is the
-  same one, and the earlier signatures are still valid.
 - The READMEs give the DOI of the app on Zenodo, 10.5281/zenodo.24737757,
   which always leads to the newest version.
 - `tools/zenodo.py` gathers the deposit in `build/zenodo/`, not in `dist/`,

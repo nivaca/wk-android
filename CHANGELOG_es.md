@@ -5,9 +5,6 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
 
 ## Sin publicar
 
-- La clave pública, `GPG-KEY-wiktionary-reader.asc`, y las
-  etiquetas de las versiones llevan solo nicolasvaughan@proton.me. La clave
-  es la misma, y las firmas anteriores siguen siendo válidas.
 - Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que
   lleva siempre a la versión más nueva.
 - `tools/zenodo.py` reúne el depósito en `build/zenodo/` y no en `dist/`,
