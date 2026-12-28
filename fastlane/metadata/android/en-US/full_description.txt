@@ -2,7 +2,7 @@
 
 <ul>
 <li>Suggestions from Wiktionary as you type, and your recent words.</li>
-<li>A bar at the bottom with Back, Forward, Contents (the languages and sections of the page) and Find in page.</li>
+<li>A bar at the bottom with Back, Forward, Home, Contents (the languages and sections of the page) and Find in page.</li>
 <li>Quotations and inflection tables can be switched off from the menu; select any text in an entry to look it up.</li>
 <li>A bar with the languages of the page. Give the ones you want first (codes or names: <i>la, es, Ancient Greek</i>), and hide the others if you like.</li>
 <li>Section titles open and close when you touch them; wide tables scroll sideways in their own box.</li>

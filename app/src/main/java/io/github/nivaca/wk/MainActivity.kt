@@ -3,8 +3,8 @@
 // This file is part of Wiktionary Reader. See the LICENSE file for details.
 
 // La única pantalla de la app: la casilla de búsqueda, con sus
-// sugerencias; la entrada en un WebView; abajo, atrás, adelante, el índice
-// y la búsqueda en la página.  Guarda el historial en las dos direcciones
+// sugerencias; la entrada en un WebView; abajo, atrás, adelante, el inicio,
+// el índice y la búsqueda en la página.  Guarda el historial en las dos direcciones
 // y las palabras recientes.
 
 package io.github.nivaca.wk
@@ -63,6 +63,7 @@ class MainActivity : Activity() {
     private lateinit var progress: ProgressBar
     private lateinit var backButton: ImageButton
     private lateinit var forwardButton: ImageButton
+    private lateinit var homeButton: ImageButton
     private lateinit var bottomBar: View
     private lateinit var findBar: View
     private lateinit var findInput: EditText
@@ -120,6 +121,7 @@ class MainActivity : Activity() {
         progress = findViewById(R.id.progress)
         backButton = findViewById(R.id.back)
         forwardButton = findViewById(R.id.forward)
+        homeButton = findViewById(R.id.home)
         bottomBar = findViewById(R.id.bottom_bar)
         findBar = findViewById(R.id.find_bar)
         findInput = findViewById(R.id.find_input)
@@ -143,7 +145,9 @@ class MainActivity : Activity() {
         if (title != null) {
             open(Visit(title, savedInstanceState.getInt(STATE_SCROLL), savedInstanceState.getString(STATE_ANCHOR),
                        savedInstanceState.getInt(STATE_ANCHOR_OFFSET)), remember = false)
-        } else if (!handleIntent(intent)) {
+        } else if (savedInstanceState != null || !handleIntent(intent)) {
+            // Si la pantalla se rehace en el inicio, se queda ahí: el intent con
+            // que se abrió la app (una palabra de otra app) ya se atendió.
             showWelcome()
             input.requestFocus()
         }
@@ -269,10 +273,7 @@ class MainActivity : Activity() {
         if (title.isEmpty()) return
         val before = current
         if (remember && before != title) {
-            if (before != null) {
-                backStack.addLast(here(before))
-                while (backStack.size > MAX_HISTORY) backStack.removeFirst()
-            }
+            if (before != null) pushBack(before)
             forwardStack.clear()
         }
         current = title
@@ -312,7 +313,6 @@ class MainActivity : Activity() {
             }
             main.post {
                 if (seq == loadSeq && !isDestroyed) {
-                    progress.visibility = View.GONE
                     if (found) prefs.addRecent(title)
                     show(doc)
                 }
@@ -323,6 +323,7 @@ class MainActivity : Activity() {
     private fun show(doc: String) {
         anchor = null
         anchorOffset = 0
+        progress.visibility = View.GONE   // also of a download left half way
         web.loadDataWithBaseURL(Wiktionary.WIKI, doc, "text/html", "utf-8", null)
     }
 
@@ -334,6 +335,20 @@ class MainActivity : Activity() {
         updateNav()
     }
 
+    /**
+     * Back to the start page, as the app opens: the box empty and ready to
+     * type.  The word shown before goes into the history, so Back returns to it.
+     */
+    private fun goHome() {
+        val before = current ?: return
+        pushBack(before)
+        // Como al abrir una palabra nueva: lo de adelante se vacía.
+        forwardStack.clear()
+        hideKeyboard()
+        showWelcome()
+        input.requestFocus()
+    }
+
     /** Shows the current word again, with the settings just changed. */
     private fun refresh() {
         val title = current
@@ -341,6 +356,12 @@ class MainActivity : Activity() {
     }
 
     // ---- back and forward -------------------------------------------------- //
+
+    /** Puts [title], the word on the screen, into the history, up to MAX_HISTORY. */
+    private fun pushBack(title: String) {
+        backStack.addLast(here(title))
+        while (backStack.size > MAX_HISTORY) backStack.removeFirst()
+    }
 
     private fun goBack(): Boolean {
         val visit = backStack.removeLastOrNull() ?: return false
@@ -366,6 +387,9 @@ class MainActivity : Activity() {
         backButton.alpha = if (backStack.isNotEmpty()) 1f else 0.35f
         forwardButton.isEnabled = forwardStack.isNotEmpty()
         forwardButton.alpha = if (forwardButton.isEnabled) 1f else 0.35f
+        // En la página de inicio, el botón de inicio no tiene nada que hacer.
+        homeButton.isEnabled = current != null
+        homeButton.alpha = if (homeButton.isEnabled) 1f else 0.35f
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val want = backStack.isNotEmpty() || findBar.visibility == View.VISIBLE
         val cb = backCallback
@@ -392,15 +416,17 @@ class MainActivity : Activity() {
         if (!systemBack()) @Suppress("DEPRECATION") super.onBackPressed()
     }
 
-    // ---- the bottom bar: contents and find --------------------------------- //
+    // ---- the bottom bar: home, contents and find --------------------------- //
 
     private fun setUpBars() {
         backButton.setOnClickListener { goBack() }
         backButton.setOnLongClickListener { recentDialog(); true }
         forwardButton.setOnClickListener { goForward() }
+        homeButton.setOnClickListener { goHome() }
         findViewById<ImageButton>(R.id.contents).setOnClickListener { contentsDialog() }
         findViewById<ImageButton>(R.id.find).setOnClickListener { openFind() }
         for ((id, text) in listOf(R.id.back to R.string.back, R.id.forward to R.string.forward,
+                                  R.id.home to R.string.home,
                                   R.id.contents to R.string.contents, R.id.find to R.string.find)) {
             findViewById<View>(id).tooltipText = getString(text)
         }

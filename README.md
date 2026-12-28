@@ -50,8 +50,9 @@ the page <https://nivaca.codeberg.page/fdroid/> adds it in one touch.
 - A search box with suggestions from Wiktionary as you type. The first page lists your
   recent words.
 - A bar at the bottom, after the window of py-wk: **Back** and **Forward**, as in a browser
-  (a long touch on Back lists the recent words), **Contents**, with the languages of the
-  page and their sections, and **Find in page**, with the count of matches.
+  (a long touch on Back lists the recent words), **Home**, which returns to the first page
+  with the search box empty, **Contents**, with the languages of the page and their
+  sections, and **Find in page**, with the count of matches.
 - **Quotations** and **Tables** in the menu, switched on and off at once.
 - Select any text in an entry and choose **Look up** to open it.
 - The entry, with the styles of the site adapted to a phone: wide tables scroll

@@ -5,15 +5,22 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 
 ## Unreleased
 
+- **A Home button** in the bar at the bottom, between Forward and Contents:
+  it returns to the first page, with the search box empty and the recent
+  words. Back returns to the word that was open.
+- The progress bar no longer stays on when another word, already saved, is
+  opened before a download ends.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`wiktionary-reader-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a
   `.tar.gz`. `tools/zenodo.py` still takes a deposit with a `.tar.gz`, as
   older drafts have.
 - The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+  nivaca@fastmail.com, the primary address of the signing key, as the
+  tagger's, so that GitHub shows the tag as verified.
+- The public key, `GPG-KEY-wiktionary-reader.asc`, now has its two
+  addresses, nivaca@fastmail.com and nicolasvaughan@proton.me. The key is
+  the same one, and the earlier signatures are still valid.
 
 ## 1.5 — 2026-12-01
 

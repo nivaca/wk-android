@@ -60,7 +60,7 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- La barra de abajo, al alcance del pulgar: atrás, adelante, índice, buscar -->
+    <!-- La barra de abajo, al alcance del pulgar: atrás, adelante, inicio, índice, buscar -->
     <LinearLayout
         android:id="@+id/bottom_bar"
         android:layout_width="match_parent"
@@ -79,6 +79,12 @@
             style="@style/Wk.BarButton"
             android:contentDescription="@string/forward"
             android:src="@drawable/ic_forward" />
+
+        <ImageButton
+            android:id="@+id/home"
+            style="@style/Wk.BarButton"
+            android:contentDescription="@string/home"
+            android:src="@drawable/ic_home" />
 
         <ImageButton
             android:id="@+id/contents"

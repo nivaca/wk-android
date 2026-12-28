@@ -5,15 +5,22 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
 
 ## Sin publicar
 
+- **Un botón de inicio** en la barra de abajo, entre Adelante e Índice:
+  vuelve a la primera página, con la casilla de búsqueda vacía y las
+  palabras recientes. Atrás regresa a la palabra que estaba abierta.
+- La barra de progreso ya no se queda encendida cuando se abre otra
+  palabra, ya guardada, antes de que termine una descarga.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`wiktionary-reader-VERSIÓN-source.zip`, hecho con `git archive`), con su
   firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
   `tools/zenodo.py` sigue aceptando un depósito con `.tar.gz`, como los
   borradores de antes.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+  nivaca@fastmail.com, la dirección principal de la clave de firma, como la
+  de quien etiqueta, para que GitHub la muestre como verificada.
+- La clave pública, `GPG-KEY-wiktionary-reader.asc`, lleva ahora sus dos
+  direcciones, nivaca@fastmail.com y nicolasvaughan@proton.me. La clave es
+  la misma, y las firmas anteriores siguen siendo válidas.
 
 ## 1.5 — 2026-12-01
 

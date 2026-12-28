@@ -25,6 +25,7 @@
     <string name="menu_settings">Ajustes…</string>
     <string name="back">Atrás</string>
     <string name="forward">Adelante</string>
+    <string name="home">Inicio</string>
     <string name="contents">Índice</string>
     <string name="find">Buscar en la página</string>
     <string name="find_hint">Buscar en la página</string>

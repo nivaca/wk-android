@@ -50,9 +50,9 @@ la página <https://nivaca.codeberg.page/fdroid/> lo añade de un toque.
 - Una casilla de búsqueda con sugerencias del Wiktionary mientras se escribe. La primera
   página muestra las palabras recientes.
 - Una barra abajo, a partir de la ventana de py-wk: **Atrás** y **Adelante**, como en un
-  navegador (un toque largo en Atrás muestra las palabras recientes), **Índice**, con las
-  lenguas de la página y sus secciones, y **Buscar en la página**, con el número de
-  coincidencias.
+  navegador (un toque largo en Atrás muestra las palabras recientes), **Inicio**, que
+  vuelve a la primera página con la casilla vacía, **Índice**, con las lenguas de la página
+  y sus secciones, y **Buscar en la página**, con el número de coincidencias.
 - **Citas** y **Tablas** en el menú, que se encienden y se apagan al instante.
 - Cualquier texto seleccionado en una entrada se abre con **Buscar**.
 - La entrada, con los estilos del sitio adaptados al teléfono: las tablas anchas se

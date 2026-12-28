@@ -9,7 +9,7 @@ language, and it shows the whole entry, adapted to the screen of a phone.
 Nicolas Vaughan made it in November 2026, as the Android companion of
 py-wk, the program that does the same in the terminal and on the desktop;
 it was called *wk* in its first version, and the current one is 1.5.
-Here I explain how it was made, in eleven stages.
+Here I explain how it was made, in twelve stages.
 
 Wiktionary Reader is free software, under the GNU General Public License,
 version 3 or later.  It uses only the Android framework and the Kotlin standard library
@@ -322,11 +322,31 @@ store missing from before the repository was fixed, so the icon changed
 in one transparent corner pixel, which nobody sees: its name in the
 index changes, and they fetch it again.
 
+12. A way back to the start
+---------------------------
+
+After the first word, the first page of the app could not be reached
+again: Back went through the words already seen and then closed the app.
+To look up something new I had to delete the word in the search box, and
+the list of recent words was only behind the menu or the long touch on
+Back.  The bar at the bottom now has a Home button, in the middle, which
+shows that page as when the app opens, with the box empty and the cursor in
+it.  It works as in a browser: the word that was open goes into the
+history, so Back returns to it, at the same place, and what was ahead is
+emptied.  On the first page the button is dimmed.
+
+Two details came with it.  When Android makes the screen again (after a
+change of theme, for example), the app used to read once more the word
+sent by the other app that had opened it; on the first page this would
+have brought that word back, so a screen that is made again no longer
+reads it.  And the progress bar stayed on if one left a page before its
+download ended; now every page that is shown turns it off.
+
 Testing
 -------
 
 The app has no automated tests; it was checked by hand.  The tools of
-the release have 20 tests in Python, in `tests/test_zenodo.py`, for
+the release have 22 tests in Python, in `tests/test_zenodo.py`, for
 `tools/zenodo.py`.  The
 stylesheet and the script were first tried on the page of *rosa* in a
 browser at the width of a phone (Chrome without a window), with Latin and
@@ -362,15 +382,18 @@ from the tag `v1.2`.  Apart from the signature, its APK was the same as
 the one published on GitHub, so the recipe asks for a reproducible
 build: F-Droid publishes my APK, with my signature, after checking that
 its own build matches it.  The screenshots of the store were taken in the
-emulator.  The build has no warnings from the Kotlin compiler.
+emulator.  The Home button was tried there with a script that touches the
+buttons and reads the screen: Home from a word, Back to it at the same
+place, the forward history emptied, Home while a word was still
+downloading, and the first page kept after a change of theme.  The build has no warnings from the Kotlin compiler.
 
 The project has 36 files of its own (code, resources and build scripts,
-without the Gradle wrapper and the documentation), with about 1900
-lines: 1100 of Kotlin in five files, 190 of JavaScript and 140 of CSS;
-the rest is XML and Gradle.  The release APK weighs 107 KB, the debug
-one 2.7 MB.  Besides those, the tools have about 1,480 lines of Python
+without the Gradle wrapper and the documentation), with about 2350
+lines: 1200 of Kotlin in five files, 230 of JavaScript and 140 of CSS;
+the rest is XML and Gradle.  The release APK weighs 110 KB, the debug
+one 2.7 MB.  Besides those, the tools have about 1,520 lines of Python
 (`tools/release.py`, `tools/store_notes.py` and `tools/zenodo.py`), and
-their tests 470.
+their tests 530.
 
 I tried `tools/release.py` in a clone of the repository, apart from the
 real one: without an "Unreleased" section (it stops), with one and
