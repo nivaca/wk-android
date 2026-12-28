@@ -3,6 +3,15 @@
 Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código está en
 [GitHub](https://github.com/nivaca/wk-android).
 
+## Sin publicar
+
+- Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que
+  lleva siempre a la versión más nueva.
+- `tools/zenodo.py` reúne el depósito en `build/zenodo/` y no en `dist/`,
+  donde queda solo la versión. `upload --resume [ID]` termina un borrador
+  cuya subida se cortó: conserva los archivos que llegaron enteros y sube
+  los demás.
+
 ## 1.6 — 2026-12-27
 
 - **Un botón de inicio** en la barra de abajo, entre Adelante e Índice:

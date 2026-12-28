@@ -31,6 +31,10 @@ Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y la escribí en 2026.
 El APK firmado de cada versión está en las
 [versiones publicadas en GitHub](https://github.com/nivaca/wk-android/releases).
 
+El código de cada versión, desde la 1.5, se guarda también en Zenodo:
+[10.5281/zenodo.24737757](https://doi.org/10.5281/zenodo.24737757) (este DOI lleva
+siempre a la versión más nueva).
+
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.wk%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fwk-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22Wiktionary%20Reader%22%7D)
 
 Con [Obtainium](https://github.com/ImranR98/Obtainium), el teléfono instala la versión más

@@ -312,6 +312,14 @@ through Zenodo's records API, since its deposit API does not take them.
 The token comes from `$ZENODO_TOKEN` or from the desktop keyring, and the
 release script asks for it before it starts, not at the end.
 
+The deposit was first gathered inside `dist/`, where a copy of it stayed
+after each release; after 1.6 it moved to `build/zenodo/`.  Zenodo
+sometimes answers with an error in the middle of an upload, and then the
+draft stays there incomplete: `tools/zenodo.py upload --resume` compares
+the files that arrived with the local ones, by their MD5, and sends only
+those that are missing.  The READMEs give the DOI of the whole app, which
+always leads to the newest version.
+
 Then I stopped using Codeberg. The source and the releases are on GitHub
 alone, and the copy on Codeberg is no longer kept up to date; the release
 script lost its Codeberg steps, with `tea`, and the READMEs and the
@@ -346,7 +354,7 @@ Testing
 -------
 
 The app has no automated tests; it was checked by hand.  The tools of
-the release have 22 tests in Python, in `tests/test_zenodo.py`, for
+the release have 28 tests in Python, in `tests/test_zenodo.py`, for
 `tools/zenodo.py`.  The
 stylesheet and the script were first tried on the page of *rosa* in a
 browser at the width of a phone (Chrome without a window), with Latin and
@@ -391,9 +399,9 @@ The project has 36 files of its own (code, resources and build scripts,
 without the Gradle wrapper and the documentation), with about 2350
 lines: 1200 of Kotlin in five files, 230 of JavaScript and 140 of CSS;
 the rest is XML and Gradle.  The release APK weighs 110 KB, the debug
-one 2.7 MB.  Besides those, the tools have about 1,520 lines of Python
+one 2.7 MB.  Besides those, the tools have about 1,580 lines of Python
 (`tools/release.py`, `tools/store_notes.py` and `tools/zenodo.py`), and
-their tests 530.
+their tests 620.
 
 I tried `tools/release.py` in a clone of the repository, apart from the
 real one: without an "Unreleased" section (it stops), with one and
