@@ -3,7 +3,7 @@
 All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 [GitHub](https://github.com/nivaca/wk-android).
 
-## Unreleased
+## 1.7 — 2027-01-01
 
 - The F-Droid repository is now at `https://nicolasvaughan.org/fdroid/repo`,
   on GitHub Pages; the old address on Codeberg is no longer updated. Its key

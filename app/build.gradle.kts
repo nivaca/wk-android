@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.nivaca.wk"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
     }
 
     signingConfigs {

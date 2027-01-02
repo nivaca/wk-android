@@ -1,0 +1,2 @@
+• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.
+• Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que lleva siempre a la versión más nueva.

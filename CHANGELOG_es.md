@@ -3,7 +3,7 @@
 Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código
 está en [GitHub](https://github.com/nivaca/wk-android).
 
-## Sin publicar
+## 1.7 — 2027-01-01
 
 - El repositorio de F-Droid está ahora en
   `https://nicolasvaughan.org/fdroid/repo`, en GitHub Pages; la dirección
