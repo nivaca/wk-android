@@ -14,6 +14,7 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
   which keeps only the release. `upload --resume [ID]` finishes a draft
   whose upload was cut: it keeps the files that arrived whole and sends the
   rest.
+- The documents in `docs/` give the present address of the F-Droid repository.
 
 ## 1.6 — 2026-12-27
 
@@ -50,14 +51,14 @@ All notable changes to Wiktionary Reader (called wk in 1.0). The source is on
 - Each release's source is deposited on Zenodo: `tools/zenodo.py` collects
   the tree of the tag, signed, with `SHA256SUMS` and the public key, and
   uploads it.
-- `tools/zenodo.py`: the description of the deposit is now the whole
-  README of the tag, in HTML. The draft also gets the contributor (the
-  project leader), the languages, the copyright, the repository on GitHub,
-  the programming language and the development status, these last through
-  Zenodo's records API (its deposit API doesn't take them). The token can
-  be kept in the desktop keyring (`secret-tool store --label="Zenodo
-  token" service zenodo`) instead of `$ZENODO_TOKEN`; `tools/zenodo.py
-  check-token` says whether there is one.
+- `tools/zenodo.py`: the description of the deposit is now the whole README
+  of the tag, in HTML. The draft also gets the contributor (the project
+  leader), the languages, the copyright, the repository on GitHub, the
+  programming language and the development status, these last through
+  Zenodo's records API (its deposit API does not take them). The token can
+  be kept in the desktop keyring
+  (`secret-tool store --label="Zenodo token" service zenodo`) instead of
+  `$ZENODO_TOKEN`; `tools/zenodo.py check-token` says whether there is one.
 - `tools/zenodo.py`: the description of the deposit leaves out the line
   that points to the README in other languages and the Screenshots section,
   whose images Zenodo does not show.

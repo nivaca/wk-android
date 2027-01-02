@@ -12,13 +12,13 @@ it was called *wk* in its first version, and the current one is 1.6.
 Here I explain how it was made, in twelve stages.
 
 Wiktionary Reader is free software, under the GNU General Public License,
-version 3 or later.  It uses only the Android framework and the Kotlin standard library
-(under the Apache License 2.0), with no other libraries.  The content of
-the entries comes from Wiktionary and its contributors, under the CC BY-SA
-4.0 licence; the app only displays it.  I have no association whatsoever
-with Wiktionary, Wikipedia or the Wikimedia Foundation, which runs them,
-and the app is not made, approved or endorsed by any of them; Wiktionary
-and Wikipedia are trademarks of the Wikimedia Foundation.
+version 3 or later.  It uses only the Android framework and the Kotlin
+standard library (under the Apache License 2.0), with no other libraries.
+The content of the entries comes from Wiktionary and its contributors, under
+the CC BY-SA 4.0 licence; the app only displays it.  I have no association
+whatsoever with Wiktionary, Wikipedia or the Wikimedia Foundation, which
+runs them, and the app is not made, approved or endorsed by any of them;
+Wiktionary and Wikipedia are trademarks of the Wikimedia Foundation.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
@@ -121,15 +121,15 @@ stylesheet sets it again.
 5. On the phone
 ---------------
 
-The emulator of the SDK did not start on my computer at first (it crashed at once),
-so I tried the app on a phone, a moto g55 with Android 16.  Three small
-things appeared there.  In light mode the icons of the status bar were
+The emulator of the SDK did not start on my computer at first (it crashed at
+once), so I tried the app on a phone, a moto g55 with Android 16.  Three
+small things appeared there.  In light mode the icons of the status bar were
 white on a light background; the theme now asks for dark icons in light
 mode.  After the theme of the system changes, Android creates the screen
 again, and the app came back lower in the page than before, because the
-images above had not loaded yet; the script now goes back to the place
-again when they have.  And the cursor stayed in the search box after a
-search, because the box was the only element that could take the focus.
+images above had not loaded yet; the script now goes back to the place again
+when they have.  And the cursor stayed in the search box after a search,
+because the box was the only element that could take the focus.
 
 6. Release and F-Droid
 ----------------------
@@ -296,21 +296,21 @@ already made.
 11. Zenodo, and GitHub only
 ---------------------------
 
-Each release now also goes to Zenodo, as in py-slowdown, with a DOI of
-its own under one DOI for the whole app.
-`tools/zenodo.py collect` gathers the deposit from the tag before
-anything leaves the machine: the tree of the tag, signed, with
-`SHA256SUMS` and the public key, each signature checked with only that
-key. At the end of the release, `tools/zenodo.py upload --publish` sends
-and publishes it; with `--zenodo-draft` it stays a draft, which
-`tools/zenodo.py publish` publishes later. The description of the deposit
-is the whole README of the tag, in HTML, without the line that points to
-the README in other languages and without the screenshots, which Zenodo
-does not show. The contributor, the languages, the copyright, the
-repository, the programming language and the state of development go
-through Zenodo's records API, since its deposit API does not take them.
-The token comes from `$ZENODO_TOKEN` or from the desktop keyring, and the
-release script asks for it before it starts, not at the end.
+Each release now also goes to Zenodo, as in py-slowdown, with a DOI of its
+own under one DOI for the whole app.  `tools/zenodo.py collect` gathers the
+deposit from the tag before anything leaves the machine: the tree of the
+tag, signed, with `SHA256SUMS` and the public key, each signature checked
+with only that key. At the end of the release,
+`tools/zenodo.py upload --publish` sends and publishes it; with
+`--zenodo-draft` it stays a draft, which `tools/zenodo.py publish` publishes
+later. The description of the deposit is the whole README of the tag, in
+HTML, without the line that points to the README in other languages and
+without the screenshots, which Zenodo does not show. The contributor, the
+languages, the copyright, the repository, the programming language and the
+state of development go through Zenodo's records API, since its deposit API
+does not take them.  The token comes from `$ZENODO_TOKEN` or from the
+desktop keyring, and the release script asks for it before it starts, not at
+the end.
 
 The deposit was first gathered inside `dist/`, where a copy of it stayed
 after each release; after 1.6 it moved to `build/zenodo/`.  Zenodo
@@ -323,12 +323,12 @@ always leads to the newest version.
 Then I stopped using Codeberg. The source and the releases are on GitHub
 alone, and the copy on Codeberg is no longer kept up to date; the release
 script lost its Codeberg steps, with `tea`, and the READMEs and the
-documents name GitHub only. My F-Droid repository did not
-move: it is still at `https://nivaca.codeberg.page/fdroid/repo`, and each
-release still puts its APK there. Its clients had kept the icon of the
-store missing from before the repository was fixed, so the icon changed
-in one transparent corner pixel, which nobody sees: its name in the
-index changes, and they fetch it again.
+documents name GitHub only. My F-Droid repository did not move: it stayed at
+Codeberg Pages until the end of December 2026, when it moved to GitHub
+Pages, at `https://nicolasvaughan.org/fdroid/repo`, with the same key. Its
+clients had kept the icon of the store missing from before the repository
+was fixed, so the icon changed in one transparent corner pixel, which nobody
+sees: its name in the index changes, and they fetch it again.
 
 12. A way back to the start
 ---------------------------
@@ -353,47 +353,46 @@ download ended; now every page that is shown turns it off.
 Testing
 -------
 
-The app has no automated tests; it was checked by hand.  The tools of
-the release have 28 tests in Python, in `tests/test_zenodo.py`, for
-`tools/zenodo.py`.  The
-stylesheet and the script were first tried on the page of *rosa* in a
-browser at the width of a phone (Chrome without a window), with Latin and
-Spanish as preferred languages, to see that they reorder and hide the
-sections without errors.  Then the app was built and installed on a moto
-g55 5G with Android 16, and checked with screenshots taken through adb:
-an entry opened from the menu of selected text (*rosa*), links with a
-language or a section (`amo#Latin`, `amo#Conjugation`), the suggestions
-while typing, a search, a link and the way back (*lupu*, *wolf*), a word
-without entry (*lupux*, with its similar titles), and the light and dark
-modes.  The release APK of version 1.1, shrunk with R8, was tried on the
-same phone too: an entry with its tables, the menu and the About dialog.
-Version 1.2 was checked the same way.  On the phone: the bottom bar,
-the contents list (with a jump into a hidden language), find in page,
-the Quotations switch, Look up on selected text, the long touch on Back,
-and the way back to the reading point after following a link.  The
-Settings dialog was checked in the emulator, which starts with the
-"swangle" graphics of the SDK instead of SwiftShader: languages, hiding
-the others, text size and theme, and the reading point kept when the
-theme changes.  These tests found four faults, all fixed before the
-release: the Look up item did not appear, a long touch on a disabled
-Back did nothing, Back returned to the wrong place (the position was
-kept in pixels), and after a change of settings the reading point
-pointed to another heading (the headings were numbered after the
-languages were reordered).  The page script was also tried in Chrome
-without a window on three entries, *amo*, *rosa* and *wolf*, which
-showed that the first rule for hiding quotations missed most of them.
-Before submitting the app to F-Droid, I ran F-Droid's own build of
-version 1.2 on my computer, in its build container
+The app has no automated tests; it was checked by hand.  The tools of the
+release have 28 tests in Python, in `tests/test_zenodo.py`, for
+`tools/zenodo.py`.  The stylesheet and the script were first tried on the
+page of *rosa* in a browser at the width of a phone (Chrome without a
+window), with Latin and Spanish as preferred languages, to see that they
+reorder and hide the sections without errors.  Then the app was built and
+installed on a moto g55 5G with Android 16, and checked with screenshots
+taken through adb: an entry opened from the menu of selected text (*rosa*),
+links with a language or a section (`amo#Latin`, `amo#Conjugation`), the
+suggestions while typing, a search, a link and the way back (*lupu*,
+*wolf*), a word without entry (*lupux*, with its similar titles), and the
+light and dark modes.  The release APK of version 1.1, shrunk with R8, was
+tried on the same phone too: an entry with its tables, the menu and the
+About dialog.  Version 1.2 was checked the same way.  On the phone: the
+bottom bar, the contents list (with a jump into a hidden language), find in
+page, the Quotations switch, Look up on selected text, the long touch on
+Back, and the way back to the reading point after following a link.  The
+Settings dialog was checked in the emulator, which starts with the "swangle"
+graphics of the SDK instead of SwiftShader: languages, hiding the others,
+text size and theme, and the reading point kept when the theme changes.
+These tests found four faults, all fixed before the release: the Look up
+item did not appear, a long touch on a disabled Back did nothing, Back
+returned to the wrong place (the position was kept in pixels), and after a
+change of settings the reading point pointed to another heading (the
+headings were numbered after the languages were reordered).  The page script
+was also tried in Chrome without a window on three entries, *amo*, *rosa*
+and *wolf*, which showed that the first rule for hiding quotations missed
+most of them.  Before submitting the app to F-Droid, I ran F-Droid's own
+build of version 1.2 on my computer, in its build container
 (`fdroidserver:buildserver-trixie`), the same steps as the checks of
-F-Droid's repository: its scanner found nothing, and the app was built
-from the tag `v1.2`.  Apart from the signature, its APK was the same as
-the one published on GitHub, so the recipe asks for a reproducible
-build: F-Droid publishes my APK, with my signature, after checking that
-its own build matches it.  The screenshots of the store were taken in the
-emulator.  The Home button was tried there with a script that touches the
-buttons and reads the screen: Home from a word, Back to it at the same
-place, the forward history emptied, Home while a word was still
-downloading, and the first page kept after a change of theme.  The build has no warnings from the Kotlin compiler.
+F-Droid's repository: its scanner found nothing, and the app was built from
+the tag `v1.2`.  Apart from the signature, its APK was the same as the one
+published on GitHub, so the recipe asks for a reproducible build: F-Droid
+publishes my APK, with my signature, after checking that its own build
+matches it.  The screenshots of the store were taken in the emulator.  The
+Home button was tried there with a script that touches the buttons and reads
+the screen: Home from a word, Back to it at the same place, the forward
+history emptied, Home while a word was still downloading, and the first page
+kept after a change of theme.  The build has no warnings from the Kotlin
+compiler.
 
 The project has 36 files of its own (code, resources and build scripts,
 without the Gradle wrapper and the documentation), with about 2350

@@ -1,7 +1,7 @@
 # Cambios
 
-Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código está en
-[GitHub](https://github.com/nivaca/wk-android).
+Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código
+está en [GitHub](https://github.com/nivaca/wk-android).
 
 ## Sin publicar
 
@@ -15,6 +15,7 @@ Los cambios de cada versión de Wiktionary Reader (wk en la 1.0). El código est
   donde queda solo la versión. `upload --resume [ID]` termina un borrador
   cuya subida se cortó: conserva los archivos que llegaron enteros y sube
   los demás.
+- Los documentos de `docs/` dan la dirección actual del repositorio de F-Droid.
 
 ## 1.6 — 2026-12-27
 
